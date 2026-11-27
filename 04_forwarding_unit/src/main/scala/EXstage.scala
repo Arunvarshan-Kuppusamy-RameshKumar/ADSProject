@@ -62,7 +62,11 @@ class EX extends Module {
     is(uopc.NOP) { alu.io.operation := ALUOp.PASSB }
   }
   
-  io.aluResult      := alu.io.aluResult
-  io.outRD          := io.inRD
-  io.outXcptInvalid := io.inXcptInvalid
+io.aluResult      := alu.io.aluResult
+io.outRD          := io.inRD
+io.outXcptInvalid := io.inXcptInvalid
+
+// Branch handling is not implemented in Assignment 4
+io.redirect   := false.B
+io.redirectPC := 0.U(32.W)
 }

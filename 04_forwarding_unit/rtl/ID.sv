@@ -1,0 +1,81 @@
+module ID(
+  input  [31:0] io_instr,
+  output [4:0]  io_regFileReq_A_addr,
+  input  [31:0] io_regFileResp_A_data,
+  output [4:0]  io_regFileReq_B_addr,
+  input  [31:0] io_regFileResp_B_data,
+  output [4:0]  io_uop,
+  output [4:0]  io_rd,
+  output [4:0]  io_rs1,
+  output [4:0]  io_rs2,
+  output [31:0] io_operandA,
+  output [31:0] io_operandB,
+  output        io_XcptInvalid
+);
+  wire [6:0] opcode = io_instr[6:0]; // @[IDstage.scala 66:24]
+  wire [2:0] funct3 = io_instr[14:12]; // @[IDstage.scala 68:24]
+  wire [4:0] rs2 = io_instr[24:20]; // @[IDstage.scala 70:24]
+  wire [6:0] funct7 = io_instr[31:25]; // @[IDstage.scala 71:24]
+  wire [11:0] immI = io_instr[31:20]; // @[IDstage.scala 73:38]
+  wire  _T_1 = 3'h0 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_2 = funct7 == 7'h0; // @[IDstage.scala 96:23]
+  wire  _T_3 = funct7 == 7'h20; // @[IDstage.scala 98:30]
+  wire [1:0] _GEN_0 = funct7 == 7'h20 ? 2'h2 : 2'h0; // @[IDstage.scala 78:18 98:48 99:20]
+  wire  _GEN_1 = funct7 == 7'h20 ? 1'h0 : 1'h1; // @[IDstage.scala 84:18 101:28 98:48]
+  wire [1:0] _GEN_2 = funct7 == 7'h0 ? 2'h1 : _GEN_0; // @[IDstage.scala 96:41 97:20]
+  wire  _GEN_3 = funct7 == 7'h0 ? 1'h0 : _GEN_1; // @[IDstage.scala 84:18 96:41]
+  wire  _T_4 = 3'h1 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_5 = 3'h2 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_6 = 3'h3 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_7 = 3'h4 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_8 = 3'h5 == funct3; // @[IDstage.scala 94:22]
+  wire [3:0] _GEN_4 = _T_3 ? 4'h8 : 4'h0; // @[IDstage.scala 113:48 114:20 78:18]
+  wire [3:0] _GEN_6 = _T_2 ? 4'h7 : _GEN_4; // @[IDstage.scala 111:41 112:20]
+  wire  _T_11 = 3'h6 == funct3; // @[IDstage.scala 94:22]
+  wire  _T_12 = 3'h7 == funct3; // @[IDstage.scala 94:22]
+  wire [3:0] _GEN_8 = 3'h7 == funct3 ? 4'ha : 4'h0; // @[IDstage.scala 94:22 121:31 78:18]
+  wire [3:0] _GEN_9 = 3'h6 == funct3 ? 4'h9 : _GEN_8; // @[IDstage.scala 94:22 120:31]
+  wire [3:0] _GEN_10 = 3'h5 == funct3 ? _GEN_6 : _GEN_9; // @[IDstage.scala 94:22]
+  wire  _GEN_11 = 3'h5 == funct3 & _GEN_3; // @[IDstage.scala 84:18 94:22]
+  wire [3:0] _GEN_12 = 3'h4 == funct3 ? 4'h6 : _GEN_10; // @[IDstage.scala 94:22 108:31]
+  wire  _GEN_13 = 3'h4 == funct3 ? 1'h0 : 3'h5 == funct3 & _GEN_3; // @[IDstage.scala 84:18 94:22]
+  wire [3:0] _GEN_14 = 3'h3 == funct3 ? 4'h5 : _GEN_12; // @[IDstage.scala 94:22 107:31]
+  wire  _GEN_15 = 3'h3 == funct3 ? 1'h0 : _GEN_13; // @[IDstage.scala 84:18 94:22]
+  wire [3:0] _GEN_16 = 3'h2 == funct3 ? 4'h4 : _GEN_14; // @[IDstage.scala 94:22 106:31]
+  wire  _GEN_17 = 3'h2 == funct3 ? 1'h0 : _GEN_15; // @[IDstage.scala 84:18 94:22]
+  wire [3:0] _GEN_18 = 3'h1 == funct3 ? 4'h3 : _GEN_16; // @[IDstage.scala 94:22 105:31]
+  wire  _GEN_19 = 3'h1 == funct3 ? 1'h0 : _GEN_17; // @[IDstage.scala 84:18 94:22]
+  wire [3:0] _GEN_20 = 3'h0 == funct3 ? {{2'd0}, _GEN_2} : _GEN_18; // @[IDstage.scala 94:22]
+  wire  _GEN_21 = 3'h0 == funct3 ? _GEN_3 : _GEN_19; // @[IDstage.scala 94:22]
+  wire [4:0] _GEN_22 = _T_2 ? 5'h11 : 5'h0; // @[IDstage.scala 138:41 139:20 78:18]
+  wire  _GEN_23 = _T_2 ? 1'h0 : 1'h1; // @[IDstage.scala 138:41 84:18 141:28]
+  wire [4:0] _GEN_24 = _T_3 ? 5'h13 : 5'h0; // @[IDstage.scala 148:48 149:20 78:18]
+  wire [4:0] _GEN_26 = _T_2 ? 5'h12 : _GEN_24; // @[IDstage.scala 146:41 147:20]
+  wire [4:0] _GEN_28 = _T_8 ? _GEN_26 : 5'h0; // @[IDstage.scala 129:22 78:18]
+  wire [4:0] _GEN_30 = _T_4 ? _GEN_22 : _GEN_28; // @[IDstage.scala 129:22]
+  wire  _GEN_31 = _T_4 ? _GEN_23 : _GEN_11; // @[IDstage.scala 129:22]
+  wire [4:0] _GEN_32 = _T_12 ? 5'h10 : _GEN_30; // @[IDstage.scala 129:22 135:31]
+  wire  _GEN_33 = _T_12 ? 1'h0 : _GEN_31; // @[IDstage.scala 129:22 84:18]
+  wire [4:0] _GEN_34 = _T_11 ? 5'hf : _GEN_32; // @[IDstage.scala 129:22 134:31]
+  wire  _GEN_35 = _T_11 ? 1'h0 : _GEN_33; // @[IDstage.scala 129:22 84:18]
+  wire [4:0] _GEN_36 = _T_7 ? 5'he : _GEN_34; // @[IDstage.scala 129:22 133:31]
+  wire  _GEN_37 = _T_7 ? 1'h0 : _GEN_35; // @[IDstage.scala 129:22 84:18]
+  wire [4:0] _GEN_38 = _T_6 ? 5'hd : _GEN_36; // @[IDstage.scala 129:22 132:31]
+  wire  _GEN_39 = _T_6 ? 1'h0 : _GEN_37; // @[IDstage.scala 129:22 84:18]
+  wire [4:0] _GEN_40 = _T_5 ? 5'hc : _GEN_38; // @[IDstage.scala 129:22 131:31]
+  wire  _GEN_41 = _T_5 ? 1'h0 : _GEN_39; // @[IDstage.scala 129:22 84:18]
+  wire [4:0] _GEN_42 = _T_1 ? 5'hb : _GEN_40; // @[IDstage.scala 129:22 130:31]
+  wire  _GEN_43 = _T_1 ? 1'h0 : _GEN_41; // @[IDstage.scala 129:22 84:18]
+  wire [31:0] _GEN_46 = 7'h13 == opcode ? {{20'd0}, immI} : io_regFileResp_B_data; // @[IDstage.scala 86:18 127:19 83:18]
+  wire [4:0] _GEN_47 = 7'h13 == opcode ? _GEN_42 : 5'h0; // @[IDstage.scala 86:18]
+  wire  _GEN_48 = 7'h13 == opcode ? _GEN_43 : 7'h0 == opcode; // @[IDstage.scala 86:18]
+  assign io_regFileReq_A_addr = io_instr[19:15]; // @[IDstage.scala 69:24]
+  assign io_regFileReq_B_addr = io_instr[24:20]; // @[IDstage.scala 70:24]
+  assign io_uop = 7'h33 == opcode ? {{1'd0}, _GEN_20} : _GEN_47; // @[IDstage.scala 86:18]
+  assign io_rd = io_instr[11:7]; // @[IDstage.scala 67:24]
+  assign io_rs1 = io_instr[19:15]; // @[IDstage.scala 69:24]
+  assign io_rs2 = 7'h33 == opcode ? rs2 : 5'h0; // @[IDstage.scala 86:18 91:14 81:18]
+  assign io_operandA = io_regFileResp_A_data; // @[IDstage.scala 82:18]
+  assign io_operandB = 7'h33 == opcode ? io_regFileResp_B_data : _GEN_46; // @[IDstage.scala 86:18 92:19]
+  assign io_XcptInvalid = 7'h33 == opcode ? _GEN_21 : _GEN_48; // @[IDstage.scala 86:18]
+endmodule

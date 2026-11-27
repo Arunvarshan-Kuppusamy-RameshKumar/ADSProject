@@ -135,6 +135,7 @@ when(forwardingUnit.io.forwardB === 2.U) {
   exStage.io.inOperandA := forwardedOperandA
   exStage.io.inOperandB := forwardedOperandB
   exStage.io.inXcptInvalid := idBarrier.io.outXcptInvalid
+  exStage.io.inPC := 0.U(32.W)
 
   // EX -> EX Barrier
   exBarrier.io.inAluResult   := exStage.io.aluResult
